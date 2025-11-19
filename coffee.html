@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Coffee Menu</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body{
+        background:#f6f1ea;
+        background-image: radial-gradient(rgba(150,120,90,0.08) 1px, transparent 1px);
+        background-size: 22px 22px;
+        overflow-x:hidden;
+    }
+
+    /* Floating coffee beans */
+    .bean {
+        position: absolute;
+        width: 18px;
+        height: 28px;
+        background: #7a4a23;
+        border-radius: 50% 50% 40% 40%;
+        opacity: 0.12;
+        animation: floatBean 6s infinite ease-in-out;
+    }
+    .bean:nth-child(1){ top:30%; left:10%; animation-delay:0s; transform:rotate(18deg);}
+    .bean:nth-child(2){ top:60%; left:85%; animation-delay:1s; transform:rotate(-15deg);}
+    .bean:nth-child(3){ top:20%; left:65%; animation-delay:2s; transform:rotate(12deg);}
+
+    @keyframes floatBean {
+        0% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-20px) rotate(10deg); }
+        100% { transform: translateY(0) rotate(0); }
+    }
+
+    /* Top Bar */
+    .top-bar{
+        width:100%;
+        padding:18px 0;
+        text-align:center;
+        background:linear-gradient(90deg, #d0a56c, #e9cba3);
+        font-size:22px;
+        font-weight:700;
+        color:#fff;
+        letter-spacing:1px;
+        box-shadow:0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    .wrapper{
+        width:92%;
+        margin:auto;
+        padding:35px 0;
+        position:relative;
+    }
+
+    /* GRID */
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:32px;
+        animation:fadeIn 0.7s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from{opacity:0; transform:translateY(25px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    /* CARD STYLES */
+    .card{
+        background:#ffffff;
+        padding:30px;
+        border-radius:20px;
+        border:1px solid #e3d6c4;
+        box-shadow:0 6px 20px rgba(0,0,0,0.12);
+        transition:all .25s ease;
+        cursor:pointer;
+        position:relative;
+        overflow:hidden;
+    }
+
+    /* Glow border animation */
+    .card::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        border-radius:20px;
+        padding:2px;
+        background:linear-gradient(135deg, #d4b48a, #f7e7ca, #d4b48a);
+        -webkit-mask:
+           linear-gradient(#fff 0 0) content-box,
+           linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity:0;
+        transition:0.4s;
+    }
+
+    .card:hover::after{
+        opacity:1;
+    }
+
+    .card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 14px 32px rgba(0,0,0,0.18);
+    }
+
+    /* Coffee icon circle */
+    .icon{
+        width:52px;
+        height:52px;
+        border-radius:50%;
+        background:linear-gradient(135deg, #c89d6d, #a97c50);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin-bottom:16px;
+        box-shadow:0 6px 15px rgba(150,110,70,0.25);
+        overflow:hidden;
+    }
+
+    .icon svg{
+        width:30px;
+        height:30px;
+        fill:white;
+    }
+
+    /* Title + Price */
+    .card-title-price{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:18px;
+        font-weight:700;
+        color:#3a2f2a;
+        margin-bottom:12px;
+    }
+
+    .price{
+        background:#fcecc9;
+        padding:6px 16px;
+        border-radius:20px;
+        border:1px solid #f0d8a2;
+        font-weight:700;
+        color:#b8872c;
+        box-shadow:0 2px 5px rgba(200,160,60,0.18);
+    }
+
+    /* Text */
+    .card p{
+        font-size:14px;
+        color:#6b6764;
+        line-height:1.55;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+        .grid{
+            grid-template-columns:repeat(2,1fr);
+        }
+    }
+
+    @media(max-width:500px){
+        .grid{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="bean"></div>
+<div class="bean"></div>
+<div class="bean"></div>
+
+<div class="top-bar">☕ Premium Coffee Collection</div>
+
+<div class="wrapper">
+
+    <div class="grid">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <div class="icon">
+                <!-- Coffee SVG -->
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Cappuccino</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Rich espresso with creamy steamed milk and delicate foam.</p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Americano</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Smooth espresso diluted with hot water for bold flavor.</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Espresso</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Strong, concentrated shot of rich, intense coffee.</p>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Macchiato</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Bold espresso topped with a spot of silky foam.</p>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Mocha</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Chocolate meets espresso for a creamy, sweet delight.</p>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Coffee Latte</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Milky, creamy, smooth coffee perfect for everyday.</p>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Piccolo Latte</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Small but rich — espresso with a touch of steamed milk.</p>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Ristretto</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Shorter, more concentrated espresso for intense flavor.</p>
+        </div>
+
+        <!-- CARD 9 -->
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 110 6h-1v1a5 5 0 11-10 0V8h10zm1 2h-1v2h1a1 1 0 000-2z"/></svg>
+            </div>
+            <div class="card-title-price">
+                <span>Affogato</span>
+                <span class="price">$49</span>
+            </div>
+            <p>Vanilla ice cream “drowned” in hot espresso — heavenly.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

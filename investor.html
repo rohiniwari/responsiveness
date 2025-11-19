@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Masai Investors — Grid</title>
+
+  <style>
+    /* =========================
+       Variables & Reset
+       ========================= */
+    :root {
+      --bg: #ffffff;
+      --card-bg: #fff;
+      --muted: #6b7280;
+      --border: #e6e6e9;
+      --shadow: 0 8px 20px rgba(14,20,30,0.06);
+      --accent: linear-gradient(90deg,#00bcd4,#ff2d79);
+      --radius: 10px;
+      --gap: 24px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* =========================
+       Page container (LMS-like)
+       ========================= */
+    .page {
+      max-width: var(--max-width);
+      margin: 28px auto;
+      padding: 20px;
+    }
+
+    h1.page-title {
+      font-size: 20px;
+      margin: 0 0 18px 0;
+      color: #111827;
+      letter-spacing: -.2px;
+    }
+
+    p.lead {
+      margin: 6px 0 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    hr.sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 18px 0 28px 0;
+    }
+
+    /* =========================
+       Grid wrapper
+       ========================= */
+    .investors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* desktop default */
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    /* =========================
+       Card
+       ========================= */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(14,20,30,0.10);
+    }
+
+    /* Image area: preserve aspect, cover */
+    .card .media {
+      width: 100%;
+      height: 260px;
+      background: #f3f4f6;
+      display: block;
+      overflow: hidden;
+    }
+
+    .card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      vertical-align: middle;
+    }
+
+    /* Details area */
+    .card .details {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card .name {
+      font-weight: 700;
+      font-size: 18px;
+      color: #0f1724;
+      margin: 0;
+    }
+
+    .card .role {
+      margin: 2px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .card .logo {
+      margin-top: 12px;
+      width: 84px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+      filter: none;
+    }
+
+    /* small divider at bottom for visual spacing */
+    .card .details::after {
+      content: '';
+      display:block;
+      height: 10px;
+      width:100%;
+    }
+
+    /* =========================
+       Responsiveness
+       - large >= 1024: 4 columns
+       - medium 768-1023: 3 columns
+       - small <= 767: 2 columns
+       ========================= */
+
+    @media (max-width: 1023px) and (min-width: 768px) {
+      .investors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card .media { height: 250px; }
+    }
+
+    @media (max-width: 767px) {
+      .investors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card .media { height: 220px; }
+      .page { padding: 16px; }
+    }
+
+    /* =========================
+       Accessibility + small helpers
+       ========================= */
+    a.card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0,0,0,0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+  </style>
+</head>
+
+<body>
+  
+
+    <!-- GRID OF INVESTOR CARDS -->
+    <section aria-label="Investors grid">
+      <div class="investors-grid">
+
+        <!-- Card 1 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Vijay Shekhar Sharma" src="https://cdn.masaischool.com/masai-website/Vijay_Shekhar_Sharma_Paytm_96f52579b8.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Vijay Shekhar Sharma</h3>
+            <div class="role">Founder &amp; CEO</div>
+            <img class="logo" alt="Paytm logo" src="https://cdn.masaischool.com/masai-website/paytm_rect_06df45a24f.svg" />
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Kunal Shah" src="https://cdn.masaischool.com/masai-website/Rectangle_427_637d69bb57.png" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Kunal Shah</h3>
+            <div class="role">Founder</div>
+            <img class="logo" alt="CRED logo" src="https://cdn.masaischool.com/masai-website/cred_0a47d7b4f8.png" />
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Amrish Rau" src="https://cdn.masaischool.com/masai-website/amrish_rau_pine_labs_144e5e587c.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Amrish Rau</h3>
+            <div class="role">CEO</div>
+            <img class="logo" alt="Pine Labs logo" src="https://cdn.masaischool.com/masai-website/pine_labs_0aa2407434.png" />
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Sampad Swain" src="https://cdn.masaischool.com/masai-website/Sampad_swain_Instamojo_f12bf6341e.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Sampad Swain</h3>
+            <div class="role">Co-Founder &amp; CEO</div>
+            <img class="logo" alt="Instamojo logo" src="https://cdn.masaischool.com/masai-website/instamojo_8763e704f7.png" />
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Ankush Sachdeva" src="https://cdn.masaischool.com/masai-website/Ankush_Sachdeva_Sharechat_4e44dbbe6b.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Ankush Sachdeva</h3>
+            <div class="role">Co-Founder &amp; CEO</div>
+            <img class="logo" alt="ShareChat logo" src="https://cdn.masaischool.com/masai-website/sharechat_rect_73d95cd4e1.svg" />
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Bhanu Pratap Singh" src="https://cdn.masaischool.com/masai-website/bhanu_pratap_singh_sharechat_11fdd7b47a.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Bhanu Pratap Singh</h3>
+            <div class="role">Co-Founder &amp; CTO</div>
+            <img class="logo" alt="ShareChat logo" src="https://cdn.masaischool.com/masai-website/sharechat_rect_73d95cd4e1.svg" />
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Farid Ahsan" src="https://cdn.masaischool.com/masai-website/farid_ahsan_sharechat_1251f28141.png" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Farid Ahsan</h3>
+            <div class="role">Co-Founder &amp; COO</div>
+            <img class="logo" alt="ShareChat logo" src="https://cdn.masaischool.com/masai-website/sharechat_rect_73d95cd4e1.svg" />
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="card" role="article">
+          <figure class="media">
+            <img alt="Amit Kumar Agarwal" src="https://cdn.masaischool.com/masai-website/Amit_Kumar_Agarwal_Nobroker_a8a279ad91.jpg" />
+          </figure>
+          <div class="details">
+            <h3 class="name">Amit Kumar Agarwal</h3>
+            <div class="role">Founder &amp; CEO</div>
+            <img class="logo" alt="NoBroker logo" src="https://cdn.masaischool.com/masai-website/nobroker_rect_28c9778c30.svg" />
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>
